@@ -47,12 +47,12 @@ class Category(models.Model):
     slug = models.SlugField(
         unique=True,
         verbose_name='Идентификатор',
-        help_text='Идентификатор страницы для URL; разрешены символы латиницы,'
-        'цифры, дефис и подчёркивание.')
+        help_text='Идентификатор страницы для URL; '
+        'разрешены символы латиницы, цифры, дефис и подчёркивание.')
     is_published = models.BooleanField(
         default=True,
         verbose_name='Опубликовано',
-        help_text='Снимите галочку, чтобы скрыть публикацию из списка.'
+        help_text='Снимите галочку, чтобы скрыть публикацию.'
     )
     created_at = models.DateTimeField(
         auto_now_add=True,
@@ -78,7 +78,7 @@ class Post(models.Model):
     pub_date = models.DateTimeField(
         default=timezone.now,
         verbose_name='Дата и время публикации',
-        help_text='Если установить дату и время в будущее — '
+        help_text='Если установить дату и время в будущем — '
         'можно делать отложенные публикации.'
     )
     author = models.ForeignKey(
@@ -101,7 +101,7 @@ class Post(models.Model):
     is_published = models.BooleanField(
         default=True,
         verbose_name='Опубликовано',
-        help_text='Снимите галочку, чтобы скрыть публикацию из списка.'
+        help_text='Снимите галочку, чтобы скрыть публикацию.'
     )
     created_at = models.DateTimeField(
         auto_now_add=True,
