@@ -5,26 +5,29 @@ from django.utils import timezone  # type: ignore
 from .models import Post, Category
 
 
-QUERYSET_POSTS = (
-    Post.objects.select_related('category', 'location', 'author')
-    .filter(
+def get_queryset():
+    """Формирование queryset опубликованных постов с фильтрами."""
+    return Post.objects.select_related(
+        'category',
+        'location',
+        'author'
+    ).filter(
         is_published=True,
         pub_date__lte=timezone.now(),
         category__is_published=True,
     )
-)
 
 
 def index(request):
     """Функция-обработчик на главную."""
-    post_list = QUERYSET_POSTS.order_by('-pub_date')[:5]
-    context = {'posts': post_list}
+    post_list = get_queryset().order_by('-pub_date')[:5]
+    context = {'post_list': post_list}
     return render(request, 'blog/index.html', context)
 
 
 def post_detail(request, post_id):
     """Функция-обработчик с конкретным постом."""
-    post = get_object_or_404(QUERYSET_POSTS, pk=post_id)
+    post = get_object_or_404(get_queryset(), pk=post_id)
     context = {'post': post}
     return render(request, 'blog/detail.html', context)
 
@@ -36,7 +39,7 @@ def category_posts(request, category_slug):
         slug=category_slug,
         is_published=True
     )
-    post_list = QUERYSET_POSTS.filter(category=category).order_by('-pub_date')
+    post_list = get_queryset().filter(category=category).order_by('-pub_date')
     context = {
         'category': category,
         'posts': post_list,

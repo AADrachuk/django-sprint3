@@ -1,5 +1,8 @@
 """Модели приложения Блог."""
 from django.conf import settings  # type: ignore
+from django.utils import timezone  # type: ignore
+
+
 from django.db import models  # type: ignore
 
 
@@ -72,7 +75,7 @@ class Post(models.Model):
     title = models.CharField(max_length=256, verbose_name='Заголовок')
     text = models.TextField(verbose_name='Текст')
     pub_date = models.DateTimeField(
-        auto_now_add=True,
+        default=timezone.now,
         verbose_name='Дата и время публикации'
     )
     author = models.ForeignKey(
