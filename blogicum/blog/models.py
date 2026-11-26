@@ -27,7 +27,7 @@ class Location(models.Model):
     class Meta:
         """Перевод названий модели на русский."""
 
-        verbose_name = 'Местоположение'
+        verbose_name = 'местоположение'
         verbose_name_plural = 'Местоположения'
 
     def __str__(self):
@@ -47,11 +47,11 @@ class Category(models.Model):
     slug = models.SlugField(
         unique=True,
         verbose_name='Идентификатор',
-        help_text='Идентификатор страницы для URL; '
-        'разрешены символы латиницы,цифры, дефис и подчёркивание.')
+        help_text='Идентификатор страницы для URL; разрешены символы латиницы, цифры, дефис и подчёркивание.')
     is_published = models.BooleanField(
         default=True,
-        verbose_name='Опубликовано'
+        verbose_name='Опубликовано',
+        help_text='Снимите галочку, чтобы скрыть публикацию из списка.'
     )
     created_at = models.DateTimeField(
         auto_now_add=True,
@@ -60,7 +60,7 @@ class Category(models.Model):
     class Meta:
         """Перевод названий модели на русский."""
 
-        verbose_name = 'Категория'
+        verbose_name = 'категория'
         verbose_name_plural = 'Категории'
 
     def __str__(self):
@@ -76,7 +76,8 @@ class Post(models.Model):
     text = models.TextField(verbose_name='Текст')
     pub_date = models.DateTimeField(
         default=timezone.now,
-        verbose_name='Дата и время публикации'
+        verbose_name='Дата и время публикации',
+        help_text='Если установить дату и время в будущее — можно делать отложенные публикации.'
     )
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -97,7 +98,9 @@ class Post(models.Model):
     )
     is_published = models.BooleanField(
         default=True,
-        verbose_name='Опубликовано')
+        verbose_name='Опубликовано',
+        help_text='Снимите галочку, чтобы скрыть публикацию из списка.'
+    )
     created_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name='Добавлено')
@@ -105,7 +108,7 @@ class Post(models.Model):
     class Meta:
         """Перевод названий модели на русский."""
 
-        verbose_name = 'Публикация'
+        verbose_name = 'публикация'
         verbose_name_plural = 'Публикации'
 
     def __str__(self):
