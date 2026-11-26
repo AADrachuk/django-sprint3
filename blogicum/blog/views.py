@@ -42,6 +42,6 @@ def category_posts(request, category_slug):
     post_list = get_queryset().filter(category=category).order_by('-pub_date')
     context = {
         'category': category,
-        'posts': post_list,
+        'post_list': post_list,
     }
     return render(request, 'blog/category.html', context)
