@@ -2,7 +2,6 @@
 from django.urls import path  # type: ignore
 from django.views.generic import TemplateView  # type: ignore
 
-
 app_name = 'pages'
 
 urlpatterns = [

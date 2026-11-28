@@ -1,27 +1,33 @@
 """Модели приложения Блог."""
 from django.conf import settings  # type: ignore
+from django.db import models  # type: ignore
 from django.utils import timezone  # type: ignore
 
 
-from django.db import models  # type: ignore
+class AbstractModel(models.Model):
+    """Абстрактная модель с флагом публикации и датой создания."""
 
-
-# Модель - Location (Географическая метка)
-class Location(models.Model):
-    """Модель географической метки."""
-
-    name = models.CharField(
-        max_length=256,
-        verbose_name='Название места'
-    )
     is_published = models.BooleanField(
         default=True,
         verbose_name='Опубликовано',
         help_text='Снимите галочку, чтобы скрыть публикацию.'
     )
+
     created_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name='Добавлено'
+    )
+
+    class Meta:
+        abstract = True
+
+
+class Location(AbstractModel):
+    """Модель географической метки."""
+
+    name = models.CharField(
+        max_length=256,
+        verbose_name='Название места'
     )
 
     class Meta:
@@ -35,8 +41,7 @@ class Location(models.Model):
         return self.name
 
 
-# Модель - Category (Тематическая категория)
-class Category(models.Model):
+class Category(AbstractModel):
     """Модель категории."""
 
     title = models.CharField(
@@ -47,16 +52,11 @@ class Category(models.Model):
     slug = models.SlugField(
         unique=True,
         verbose_name='Идентификатор',
-        help_text='Идентификатор страницы для URL; '
-        'разрешены символы латиницы, цифры, дефис и подчёркивание.')
-    is_published = models.BooleanField(
-        default=True,
-        verbose_name='Опубликовано',
-        help_text='Снимите галочку, чтобы скрыть публикацию.'
+        help_text=(
+            'Идентификатор страницы для URL; '
+            'разрешены символы латиницы, цифры, дефис и подчёркивание.'
+        )
     )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Добавлено')
 
     class Meta:
         """Перевод названий модели на русский."""
@@ -69,8 +69,7 @@ class Category(models.Model):
         return self.title
 
 
-# Модель - Post (Публикация)
-class Post(models.Model):
+class Post(AbstractModel):
     """Модель публикации."""
 
     title = models.CharField(max_length=256, verbose_name='Заголовок')
@@ -78,8 +77,10 @@ class Post(models.Model):
     pub_date = models.DateTimeField(
         default=timezone.now,
         verbose_name='Дата и время публикации',
-        help_text='Если установить дату и время в будущем — '
-        'можно делать отложенные публикации.'
+        help_text=(
+            'Если установить дату и время в будущем — '
+            'можно делать отложенные публикации.'
+        )
     )
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -90,6 +91,7 @@ class Post(models.Model):
         Location,
         on_delete=models.SET_NULL,
         null=True,
+        blank=True,
         verbose_name='Местоположение'
     )
     category = models.ForeignKey(
@@ -98,20 +100,14 @@ class Post(models.Model):
         null=True,
         verbose_name='Категория'
     )
-    is_published = models.BooleanField(
-        default=True,
-        verbose_name='Опубликовано',
-        help_text='Снимите галочку, чтобы скрыть публикацию.'
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Добавлено')
 
     class Meta:
         """Перевод названий модели на русский."""
 
         verbose_name = 'публикация'
         verbose_name_plural = 'Публикации'
+        ordering = ['-pub_date']
+        default_related_name = 'posts'
 
     def __str__(self):
         """Возвращает строкой название публикации."""

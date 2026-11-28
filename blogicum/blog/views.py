@@ -1,8 +1,9 @@
 """Функция-обработчики для приложения blog."""
-from django.shortcuts import render, get_object_or_404  # type: ignore
+from blog.models import Category, Post
+from django.shortcuts import get_object_or_404, render  # type: ignore
 from django.utils import timezone  # type: ignore
 
-from .models import Post, Category
+from blog.constants import MAIN_PAGE_POSTS_LIMIT
 
 
 def get_queryset():
@@ -20,7 +21,7 @@ def get_queryset():
 
 def index(request):
     """Функция-обработчик на главную."""
-    post_list = get_queryset().order_by('-pub_date')[:5]
+    post_list = get_queryset().order_by('-pub_date')[:MAIN_PAGE_POSTS_LIMIT]
     context = {'post_list': post_list}
     return render(request, 'blog/index.html', context)
 
@@ -39,7 +40,7 @@ def category_posts(request, category_slug):
         slug=category_slug,
         is_published=True
     )
-    post_list = get_queryset().filter(category=category).order_by('-pub_date')
+    post_list = get_queryset(category_posts.all()).order_by('-pub_date')
     context = {
         'category': category,
         'post_list': post_list,
