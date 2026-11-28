@@ -6,9 +6,9 @@ from django.utils import timezone  # type: ignore
 from blog.constants import MAIN_PAGE_POSTS_LIMIT
 
 
-def get_queryset():
+def get_queryset(queryset=None):
     """Формирование queryset опубликованных постов с фильтрами."""
-    return Post.objects.select_related(
+    return (queryset or Post.objects).select_related(
         'category',
         'location',
         'author'
