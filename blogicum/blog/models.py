@@ -4,7 +4,7 @@ from django.db import models  # type: ignore
 from django.utils import timezone  # type: ignore
 
 
-class AbstractModel(models.Model):
+class PostAbstractModel(models.Model):
     """Абстрактная модель с флагом публикации и датой создания."""
 
     is_published = models.BooleanField(
@@ -22,7 +22,7 @@ class AbstractModel(models.Model):
         abstract = True
 
 
-class Location(AbstractModel):
+class Location(PostAbstractModel):
     """Модель географической метки."""
 
     name = models.CharField(
@@ -41,7 +41,7 @@ class Location(AbstractModel):
         return self.name
 
 
-class Category(AbstractModel):
+class Category(PostAbstractModel):
     """Модель категории."""
 
     title = models.CharField(
@@ -69,7 +69,7 @@ class Category(AbstractModel):
         return self.title
 
 
-class Post(AbstractModel):
+class Post(PostAbstractModel):
     """Модель публикации."""
 
     title = models.CharField(max_length=256, verbose_name='Заголовок')

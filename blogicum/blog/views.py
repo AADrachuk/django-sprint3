@@ -21,7 +21,7 @@ def get_queryset(queryset=None):
 
 def index(request):
     """Функция-обработчик на главную."""
-    post_list = get_queryset().order_by('-pub_date')[:MAIN_PAGE_POSTS_LIMIT]
+    post_list = get_queryset()[:MAIN_PAGE_POSTS_LIMIT]
     context = {'post_list': post_list}
     return render(request, 'blog/index.html', context)
 
