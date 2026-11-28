@@ -40,7 +40,7 @@ def category_posts(request, category_slug):
         slug=category_slug,
         is_published=True
     )
-    post_list = get_queryset(category_posts.all()).order_by('-pub_date')
+    post_list = get_queryset(category.posts.all()).order_by('-pub_date')
     context = {
         'category': category,
         'post_list': post_list,
